@@ -1,20 +1,20 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import { nanoid } from "nanoid";
 import { useId } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { FormSchema } from "../../helpers";
-import { addContact } from "../../redux/contactsSlice";
+import { addContact } from "../../redux/contactsOps";
+import { selectContacts } from "../../redux/contactsSlice";
 import css from "./ContactForm.module.css";
 
 export default function ContactForm() {
   const dispatch = useDispatch();
-  const contacts = useSelector((state) => state.contacts.items);
+  const contacts = useSelector(selectContacts);
   const nameFieldId = useId();
   const numberFieldId = useId();
 
   const initialValues = {
     name: "",
-    number: "",
+    phoneNumber: "",
   };
 
   const formatPhoneNumber = (value) => {
@@ -31,18 +31,18 @@ export default function ContactForm() {
 
   const handleSubmit = (values, actions) => {
     const isDuplicateNumber = contacts?.some(
-      (contact) => contact.number === values.number
+      (contact) => contact.phoneNumber === values.phoneNumber
     );
 
     if (isDuplicateNumber) {
       actions.setFieldError(
-        "number",
+        "phoneNumber",
         "This number already exists in the contacts list."
       );
       return;
     }
 
-    dispatch(addContact({ ...values, id: nanoid() }));
+    dispatch(addContact(values));
     actions.resetForm();
   };
 
@@ -71,7 +71,7 @@ export default function ContactForm() {
             <label className={css.label} htmlFor={numberFieldId}>
               Number
             </label>
-            <Field name="number">
+            <Field name="phoneNumber">
               {({ field, form }) => (
                 <input
                   {...field}
@@ -83,14 +83,14 @@ export default function ContactForm() {
                   maxLength={9}
                   onChange={(e) => {
                     const formatted = formatPhoneNumber(e.target.value);
-                    form.setFieldValue("number", formatted);
+                    form.setFieldValue("phoneNumber", formatted);
                   }}
                 />
               )}
             </Field>
             <ErrorMessage
               className={css.error}
-              name="number"
+              name="phoneNumber"
               component="span"
             />
           </div>

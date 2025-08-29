@@ -1,6 +1,6 @@
 import { FaPhoneAlt, FaUserAlt } from "react-icons/fa";
 import { useDispatch } from "react-redux";
-import { deleteContact } from "../../redux/contactsSlice";
+import { deleteContact } from "../../redux/contactsOps";
 import css from "./Contact.module.css";
 
 export default function Contact({ contact }) {
@@ -15,7 +15,7 @@ export default function Contact({ contact }) {
         </div>
         <div className={css["icon-name-container"]}>
           <FaPhoneAlt className={css.phone} size={14} />
-          <p>{contact.number}</p>
+          <p>{contact.phoneNumber}</p>
         </div>
       </div>
       <button onClick={() => dispatch(deleteContact(contact.id))}>

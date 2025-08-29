@@ -7,7 +7,7 @@ export const FormSchema = Yup.object().shape({
     .min(3, "Too short!")
     .max(50, "Too long!")
     .required("Required"),
-  number: Yup.string()
+  phoneNumber: Yup.string()
     .matches(regex, "Wrong format! The number must be 111-11-11")
     .min(9, "Too short!")
     .max(9, "Too long!")
